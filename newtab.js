@@ -171,6 +171,7 @@ function renderGrid(list) {
   const active = document.activeElement;
   const focusCard = active?.closest?.('.card')?.dataset.id;
   const focusAct = active?.dataset?.act;
+  const focusIndex = focusCard ? [...grid.children].findIndex((c) => c.dataset.id === focusCard) : -1;
 
   const wanted = list.map((g) => {
     const sig = cardSignature(g);
@@ -188,7 +189,14 @@ function renderGrid(list) {
   });
 
   if (focusCard && focusAct && !grid.contains(active)) {
-    grid.querySelector(`[data-id="${CSS.escape(focusCard)}"] [data-act="${focusAct}"]`)?.focus();
+    const same = grid.querySelector(`[data-id="${CSS.escape(focusCard)}"] [data-act="${focusAct}"]`);
+    if (same) same.focus();
+    else if (wanted.length) {
+      // The card left this view (e.g. unstarred in Today): land on its neighbour, not on <body>.
+      wanted[Math.min(Math.max(focusIndex, 0), wanted.length - 1)].querySelector('[data-act="open"]')?.focus();
+    } else {
+      $('search').focus();
+    }
   }
   grid.removeAttribute('aria-busy');
 }
