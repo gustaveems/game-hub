@@ -1,6 +1,6 @@
 # Game Hub
 
-A Chrome extension that turns your new tab into a launcher for daily trivia and browser games. It ships with 55 games and lets you add your own. It stores only links, so every game opens on its own site.
+A Chrome extension that turns your new tab into a launcher for daily trivia and browser games. It ships with 119 games and lets you add your own. It stores only links, so every game opens on its own site.
 
 ## Load it
 
@@ -35,7 +35,7 @@ After editing code, click the reload icon on the extension's card. If you ever l
 ## Test checklist (about 10 minutes)
 
 1. Load the extension. There should be no errors on the `chrome://extensions` card.
-2. Open a new tab. The starter games appear and the count reads "55 of 55 games".
+2. Open a new tab. The starter games appear and the count reads "119 of 119 games".
 3. Type "music" in search. Only music games remain. Clear it.
 4. Click a tag chip, then **Favorites**. Star one game and confirm it appears under Favorites.
 5. Click a game. It opens in a new tab. Reopen a new tab and check it shows under **Recently played**.
