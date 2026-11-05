@@ -1,6 +1,6 @@
 # Game Hub
 
-A Chrome extension that turns your new tab into a launcher for daily trivia and browser games. It ships with 178 games and lets you add your own. It stores only links, so every game opens on its own site.
+A Chrome extension that gives you a daily routine and a library of trivia and browser games. It stores links only, so every game opens on its own site.
 
 ## Load it
 
@@ -8,41 +8,28 @@ A Chrome extension that turns your new tab into a launcher for daily trivia and 
 2. Click **Load unpacked** and pick this folder.
 3. Open a new tab.
 
-After editing code, click the reload icon on the extension's card. If you ever lose the icons, run `python3 make_icons.py`.
+After changing code, click the reload icon on the extension's card.
 
-## Features
+## Using it
 
-- Search, filter chips (All, Favorites, Recently played, Not played yet, and every tag), and sort by title, newest, or most played.
-- **Add game**: paste a URL and the page title, description and thumbnail are filled in for you. Duplicates are detected even when the URL differs by `www`, a trailing slash, `?ref=` or `utm_` params.
-- **Paste games**: paste many at once as URLs, `Title - URL`, `Title, URL`, markdown links, or a JSON array. You get a preview with new, duplicate and invalid rows before anything is saved.
-- **Copy list** puts the games you are viewing on the clipboard as `Title - URL` lines.
-- **Surprise me** opens a random game you have not played today. Daily games show "played today" after you launch them.
-- The toolbar popup adds the page you are on.
-- Settings page: export, import (merge or replace), reset to starter list.
-- Keyboard: `/` search, `n` add game, `Esc` closes the embed overlay.
+- **Today** shows the games you've starred, with a done button, progress, and streaks.
+- **Library** has every game, with search, filters, and sorting.
+- **Done** is something you mark yourself. Opening a game doesn't count as finishing it.
+- **Daily reset** is set per game (your midnight or UTC) in the Edit dialog. Starter games default to your midnight.
+- **Add game**, **Paste games**, and the toolbar icon add games. Deleting shows an Undo button.
+- **Settings** cover the new tab page, preview images, export and import, link checks, and a backup in your Chrome profile.
+- Keyboard: `/` search, `n` add game. In a card's menu, use the arrow keys and Esc.
 
-## Launch modes
+## Privacy and permissions
 
-- **Tab** (default) always works.
-- **Embed** shows the game in an overlay. Many sites forbid framing, so the extension reads `X-Frame-Options` and `frame-ancestors` first and tells you to use a tab when they block it. That check is best effort: some sites block framing with JavaScript, and a blank frame means you should use "Open in tab".
+Game Hub contacts no game site until you open a game or turn on a feature that needs to, such as preview images, link checks, or Fetch details. Site access is optional and requested at that moment.
 
-## Known limits
+## Development
 
-- `<all_urls>` host access is used only to read page titles and images when you add a game. If you publish to the Chrome Web Store, expect reviewers to ask about it.
-- The starter URLs came from a directory site in October 2026. Games move or shut down, so a dead link is possible. Edit or delete it from the card's menu.
-- Thumbnails load in the background on first open, and are skipped for sites that do not expose an `og:image`.
+```bash
+npm install
+npm run check
+npm run preview
+```
 
-## Test checklist (about 10 minutes)
-
-1. Load the extension. There should be no errors on the `chrome://extensions` card.
-2. Open a new tab. The starter games appear and the count reads "119 of 178 games".
-3. Type "music" in search. Only music games remain. Clear it.
-4. Click a tag chip, then **Favorites**. Star one game and confirm it appears under Favorites.
-5. Click a game. It opens in a new tab. Reopen a new tab and check it shows under **Recently played**.
-6. Click **+ Add game**, paste `https://example.com`, tab out. The title fills in. Save, then add it again and confirm the duplicate warning.
-7. Click **Paste games** and paste a mix of the five formats. Confirm the preview marks duplicates and invalid rows, then add.
-8. Click **Copy list**, paste into a text editor, and confirm `Title - URL` lines.
-9. Card menu: Edit, switch to embed mode, launch it, and confirm the overlay or the fallback message. Press Esc.
-10. Delete a game. Close Chrome fully, reopen, and confirm everything persisted.
-11. Settings: export, delete a game, import the file (merge), and confirm it comes back.
-12. On any website, click the toolbar icon and add that page.
+`npm run check` runs the linter and tests. `npm run preview` serves the pages at `http://localhost:8765/newtab.html` with fake Chrome APIs. `npm run check-links` tests the starter URLs, and `npm run icons` rebuilds the icons.
