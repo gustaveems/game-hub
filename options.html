@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Hub settings</title>
+  <link rel="stylesheet" href="newtab.css">
+  <style>
+    main { max-width: 640px; margin: 0 auto; padding: 24px 16px; display: grid; gap: 16px; }
+    section { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: grid; gap: 10px; }
+    h2 { margin: 0; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Game Hub settings</h1>
+    <section>
+      <h2>Backup</h2>
+      <div class="row" style="justify-content:flex-start">
+        <button id="export">Export library (JSON)</button>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+        <button id="importBtn" type="button">Import JSON…</button>
+      </div>
+      <label class="hint"><input id="replace" type="checkbox"> Replace my library instead of merging</label>
+      <p id="msg" class="status" role="status"></p>
+    </section>
+    <section>
+      <h2>Starter list</h2>
+      <button id="reset">Reset to starter games</button>
+      <p class="hint">Replaces your whole library with the built-in list. Export first if you want to keep yours.</p>
+    </section>
+    <section>
+      <h2>Storage</h2>
+      <p id="usage" class="status"></p>
+    </section>
+    <p><a href="newtab.html">← Back to Game Hub</a></p>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Add to Game Hub</title>
+  <link rel="stylesheet" href="newtab.css">
+  <style>
+    body { width: 320px; padding: 14px; }
+    h2 { margin: 0 0 8px; font-size: 16px; }
+    .url { color: var(--muted); font-size: 12px; word-break: break-all; margin: 4px 0 10px; }
+    input { width: 100%; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <h2>Add this page as a game</h2>
+  <input id="title" placeholder="Title" aria-label="Title">
+  <div id="url" class="url"></div>
+  <input id="tags" placeholder="Tags, comma separated" aria-label="Tags">
+  <button id="save" class="primary" style="width:100%">Add to Game Hub</button>
+  <p id="msg" class="status" role="status"></p>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

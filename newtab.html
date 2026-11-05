@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Hub</title>
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>Game Hub</h1>
+    <input id="search" type="search" placeholder="Search games and tags  ( / )" autocomplete="off" aria-label="Search games">
+    <select id="sort" aria-label="Sort">
+      <option value="title">Title</option>
+      <option value="added">Recently added</option>
+      <option value="played">Most played</option>
+    </select>
+    <button id="surprise" title="Open a random game you have not played today">Surprise me</button>
+    <button id="paste">Paste games</button>
+    <button id="add" class="primary">+ Add game  (n)</button>
+    <a id="options" href="options.html" class="icon-link" title="Settings">⚙</a>
+  </header>
+
+  <nav id="chips" class="chips" aria-label="Filters"></nav>
+  <p id="count" class="count"></p>
+  <main id="grid" class="grid"></main>
+
+  <section id="empty" class="empty" hidden>
+    <p>No games here yet.</p>
+    <button id="emptyAdd" class="primary">Add your first game</button>
+    <button id="restore">Restore starter games</button>
+  </section>
+
+  <dialog id="editDlg">
+    <form id="editForm" method="dialog">
+      <h2 id="editTitle">Add game</h2>
+      <label>URL <input name="url" type="url" required placeholder="https://"></label>
+      <label>Title <input name="title" required></label>
+      <label>Description <input name="description"></label>
+      <label>Thumbnail URL <input name="thumbnail" type="url" placeholder="optional"></label>
+      <label>Tags <input name="tags" list="tagList" placeholder="trivia, daily, music"></label>
+      <datalist id="tagList"></datalist>
+      <label>Launch mode
+        <select name="launchMode">
+          <option value="tab">Open in new tab (always works)</option>
+          <option value="embed">Embed here (some sites block this)</option>
+        </select>
+      </label>
+      <p id="editStatus" class="status" role="status"></p>
+      <div class="row">
+        <button type="button" id="editCancel">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="pasteDlg">
+    <form id="pasteForm" method="dialog">
+      <h2>Paste games</h2>
+      <p class="hint">One per line: a URL, <code>Title - URL</code>, <code>Title, URL</code>, a markdown link, or a JSON array. Missing titles are fetched for you.</p>
+      <textarea id="pasteText" rows="7" placeholder="https://example.com/game&#10;My Game - https://example.org&#10;[Another](https://example.net)"></textarea>
+      <label>Tags for all rows <input id="pasteTags" placeholder="trivia, daily"></label>
+      <div class="tablewrap">
+        <table id="pasteTable"><thead><tr><th></th><th>Title</th><th>URL</th><th>Status</th></tr></thead><tbody></tbody></table>
+      </div>
+      <p id="pasteStatus" class="status" role="status"></p>
+      <div class="row">
+        <button type="button" id="pasteCancel">Close</button>
+        <button type="submit" id="pasteSave" class="primary" disabled>Add games</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="overlay" class="overlay" hidden>
+    <div class="overlay-bar">
+      <strong id="overlayTitle"></strong>
+      <span id="overlayNote" class="status"></span>
+      <button id="overlayTab">Open in tab</button>
+      <button id="overlayClose">Close (Esc)</button>
+    </div>
+    <iframe id="overlayFrame" title="Game" allow="fullscreen; autoplay; clipboard-write" referrerpolicy="no-referrer"></iframe>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="newtab.js"></script>
+</body>
+</html>
