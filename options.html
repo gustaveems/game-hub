@@ -9,31 +9,52 @@
     main { max-width: 640px; margin: 0 auto; padding: 24px 16px; display: grid; gap: 16px; }
     section { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: grid; gap: 10px; }
     h2 { margin: 0; font-size: 16px; }
+    .check { display: flex; gap: 8px; align-items: center; }
+    .row { justify-content: flex-start; }
   </style>
 </head>
 <body>
   <main>
     <h1>Game Hub settings</h1>
     <section>
+      <h2>New tab</h2>
+      <label class="check"><input id="newTabHub" type="checkbox"> Show Game Hub on every new tab</label>
+      <p class="hint">Turn this off to get Chrome's own new tab page back. Open Game Hub from the toolbar icon instead.</p>
+    </section>
+    <section>
+      <h2>Preview images</h2>
+      <label class="check"><input id="previewImages" type="checkbox"> Load preview images from game sites</label>
+      <p class="hint">Off keeps every game site out of the loop until you actually open a game.</p>
+    </section>
+    <section>
       <h2>Backup</h2>
-      <div class="row" style="justify-content:flex-start">
+      <div class="row">
         <button id="export">Export library (JSON)</button>
-        <input id="importFile" type="file" accept="application/json,.json" hidden>
+        <input id="importFile" type="file" accept="application/json,.json" hidden aria-label="Import file">
         <button id="importBtn" type="button">Import JSON…</button>
+        <button id="undoReplace" type="button" hidden></button>
       </div>
-      <label class="hint"><input id="replace" type="checkbox"> Replace my library instead of merging</label>
+      <label class="check hint"><input id="replace" type="checkbox"> Replace my library instead of merging</label>
       <p id="msg" class="status" role="status"></p>
+      <p id="syncStatus" class="hint"></p>
+      <button id="downloadDamaged" type="button" hidden></button>
+    </section>
+    <section>
+      <h2>Link check</h2>
+      <p class="hint">Contacts every game's site once to look for dead links. Cards with a problem get a "link may be down" label.</p>
+      <div class="row"><button id="checkLinks" type="button">Check all links</button></div>
+      <p id="linkMsg" class="status" role="status"></p>
     </section>
     <section>
       <h2>Starter list</h2>
-      <button id="reset">Reset to starter games</button>
-      <p class="hint">Replaces your whole library with the built-in list. Export first if you want to keep yours.</p>
+      <div class="row"><button id="reset" type="button">Reset to starter games</button></div>
+      <p class="hint">Replaces your library with the built-in list. You can step back afterwards with the Backup section.</p>
     </section>
     <section>
       <h2>Storage</h2>
       <p id="usage" class="status"></p>
     </section>
-    <p><a href="newtab.html">← Back to Game Hub</a></p>
+    <p><a href="newtab.html?hub=1">← Back to Game Hub</a></p>
   </main>
   <script type="module" src="options.js"></script>
 </body>

@@ -8,16 +8,21 @@
     body { width: 320px; padding: 14px; }
     h2 { margin: 0 0 8px; font-size: 16px; }
     .url { color: var(--muted); font-size: 12px; word-break: break-all; margin: 4px 0 10px; }
-    input { width: 100%; margin-bottom: 8px; }
+    input[type=text] { width: 100%; margin-bottom: 8px; }
+    label { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    #save { width: 100%; }
+    #open { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); background: none; border: 0; padding: 0; text-decoration: underline; }
   </style>
 </head>
 <body>
   <h2>Add this page as a game</h2>
-  <input id="title" placeholder="Title" aria-label="Title">
+  <input id="title" type="text" placeholder="Title" aria-label="Title">
   <div id="url" class="url"></div>
-  <input id="tags" placeholder="Tags, comma separated" aria-label="Tags">
-  <button id="save" class="primary" style="width:100%">Add to Game Hub</button>
+  <input id="tags" type="text" placeholder="Tags, comma separated" aria-label="Tags">
+  <label><input id="daily" type="checkbox" checked> New puzzle every day</label>
+  <button id="save" class="primary">Add to Game Hub</button>
   <p id="msg" class="status" role="status"></p>
+  <button id="open">Open Game Hub</button>
   <script type="module" src="popup.js"></script>
 </body>
 </html>
